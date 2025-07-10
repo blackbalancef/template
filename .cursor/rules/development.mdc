@@ -1,0 +1,9 @@
+---
+description: Apply and follow this rule when you developing or refactoring any code
+alwaysApply: false
+---
+
+- Follow linters style approach
+- Use single quotes for strings
+- Use Depends in routers. Depends should be created as outside object Annotated[Class, Object]
+

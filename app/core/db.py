@@ -1,0 +1,23 @@
+from collections.abc import AsyncGenerator
+from typing import Annotated
+
+from fastapi.params import Depends
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+
+from config import app_settings
+
+engine = create_async_engine(app_settings.async_db_uri, echo=True)
+async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
+
+
+async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
+    """Get async database session."""
+    async with async_session_maker() as session:
+        yield session
+
+
+SessionDependency = Annotated[AsyncSession, Depends(get_async_session)]

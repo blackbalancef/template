@@ -1,0 +1,6 @@
+---
+alwaysApply: true
+---
+
+Run linters automatically after changing the code, then fix or ignore any errors in the linter output. It is preferable to fix them.
+Command to run linters `uv run poe lint`, after run check output and try to fix errors.
